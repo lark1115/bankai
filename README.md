@@ -50,7 +50,7 @@ npm install -g bankai-cli
 bankai claude
 
 # Pass args directly to the target agent
-bankai codex -C /path/to/project
+bankai codex -C "/path/to/my project"
 
 # Interactive agent picker
 bankai
@@ -61,6 +61,11 @@ bankai agents
 # List only agents installed on your system
 bankai agents --installed
 ```
+
+On macOS and Linux, bankai preserves each argument as received from your shell,
+including spaces and empty strings. Registered agent commands still run as shell code.
+On Windows, bankai still joins arguments with spaces for `cmd.exe`, which can split
+values or interpret shell characters. Avoid passing untrusted values on Windows.
 
 ## Supported Agents
 

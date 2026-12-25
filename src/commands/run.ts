@@ -7,12 +7,18 @@ import { resolveAgent } from "../registry/resolve.js";
 import { resolveEnvVars } from "../env.js";
 import { applySettingsAgent } from "./apply.js";
 
-function execAgent(
+// The registered line is shell code. Only the appended arguments are data.
+// Windows uses cmd.exe, where single quotes are literal. Keep its existing behavior.
+function quoteArgument(arg: string): string {
+  return process.platform === "win32" ? arg : "'" + arg.replaceAll("'", "'\\''") + "'";
+}
+
+export function execAgent(
   line: string,
   extraArgs: string[] = [],
   env?: Record<string, string>,
 ): Promise<number> {
-  const fullCmd = extraArgs.length > 0 ? `${line} ${extraArgs.join(" ")}` : line;
+  const fullCmd = extraArgs.length > 0 ? `${line} ${extraArgs.map(quoteArgument).join(" ")}` : line;
   const resolvedEnv = resolveEnvVars(env);
   return new Promise((resolve) => {
     const child = spawn(fullCmd, [], {
