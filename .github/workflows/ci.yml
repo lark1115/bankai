@@ -67,13 +67,10 @@ jobs:
       - uses: actions/setup-node@v6
         if: steps.version.outputs.changed == 'true'
         with:
-          node-version: 20
-          registry-url: https://registry.npmjs.org
+          node-version: 24
 
       - name: Build and publish
         if: steps.version.outputs.changed == 'true'
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           bun install
           bun run build
